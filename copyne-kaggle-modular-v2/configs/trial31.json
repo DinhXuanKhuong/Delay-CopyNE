@@ -1,0 +1,90 @@
+{
+  "checkpoint": "/kaggle/input/datasets/tranphungdinh/pretrain-conformer/copyne_multi_beta1/avg.model",
+  "code_root": "/kaggle/input/datasets/tranphungdinh/copyne-main-code/copyne_code",
+  "audio_root": "/kaggle/input/datasets/hanlieli/dataaishell/data_aishell",
+  "split": "test_addne",
+  "max_samples": null,
+  "output_root": "/kaggle/working/copyne_modular",
+  "resume_from": null,
+  "gpu_ids": "auto",
+  "max_workers": 4,
+  "allow_cpu": false,
+  "cpu_threads_per_worker": 1,
+  "beam_size": 10,
+  "chunk_seconds": 2.0,
+  "seed": 777,
+  "ctc_beam_size": 5,
+  "ctc_frame_topk": 8,
+  "fbank_dither": 0.1,
+  "min_ne_length": 2,
+  "compute_commit_lag": true,
+  "save_decision_trace": false,
+  "bootstrap_repeats": 2000,
+  "audit": {
+    "enabled": true,
+    "scope": "all_beams",
+    "save_events": true,
+    "save_active_ids": false,
+    "onset_alignment_tolerance": 1
+  },
+  "experiments": [
+    {
+      "name": "STREAM_FULL",
+      "mode": "stream",
+      "pruning": {
+        "enabled": false,
+        "top_k": 100,
+        "budget_mode": "exact",
+        "phone_margin": 0.5,
+        "rescue_k": 0,
+        "max_prefix": 3,
+        "alignment_slack": 1,
+        "min_phone_match": 1,
+        "fallback": "attention"
+      },
+      "verifier": {
+        "enabled": false,
+        "weight": 3.0,
+        "margin": -4.0
+      },
+      "delay": {
+        "enabled": true,
+        "hold_tokens": 3,
+        "stable_updates": 2,
+        "acoustic_guard": true,
+        "acoustic_guard_tokens": 1,
+        "protect_open_prefix": true
+      },
+      "copy_threshold": 0.9
+    },
+    {
+      "name": "TRIAL31",
+      "mode": "stream",
+      "pruning": {
+        "enabled": true,
+        "top_k": 32,
+        "budget_mode": "phonetic",
+        "phone_margin": 0.5,
+        "rescue_k": 0,
+        "max_prefix": 3,
+        "alignment_slack": 1,
+        "min_phone_match": 1,
+        "fallback": "full"
+      },
+      "verifier": {
+        "enabled": true,
+        "weight": 3.0,
+        "margin": -4.0
+      },
+      "delay": {
+        "enabled": true,
+        "hold_tokens": 3,
+        "stable_updates": 2,
+        "acoustic_guard": true,
+        "acoustic_guard_tokens": 1,
+        "protect_open_prefix": true
+      },
+      "copy_threshold": 0.98
+    }
+  ]
+}

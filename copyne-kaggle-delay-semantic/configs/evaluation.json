@@ -1,0 +1,85 @@
+{
+  "checkpoint": "/kaggle/input/datasets/tranphungdinh/pretrain-conformer/copyne_multi_beta1/avg.model",
+  "code_root": "/kaggle/input/datasets/tranphungdinh/copyne-main-code/copyne_code",
+  "audio_root": "/kaggle/input/datasets/hanlieli/dataaishell/data_aishell",
+  "split": "test_addne",
+  "max_samples": null,
+  "output_root": "/kaggle/working/copyne_delay_semantic",
+  "resume_from": null,
+  "gpu_ids": "auto",
+  "max_workers": 4,
+  "allow_cpu": false,
+  "cpu_threads_per_worker": 1,
+  "beam_size": 10,
+  "chunk_seconds": 2.0,
+  "seed": 777,
+  "fbank_dither": 0.1,
+  "min_ne_length": 2,
+  "compute_commit_lag": true,
+  "save_decision_trace": false,
+  "bootstrap_repeats": 2000,
+  "tf32": false,
+  "embedding": {
+    "model_path": "/kaggle/input/models/khngxuninh/qwen3-embedding-0-6/transformers/default/1",
+    "dtype": "bfloat16",
+    "batch_size": 64,
+    "max_length": 256,
+    "attention": "sdpa",
+    "instruction": "Given a partially transcribed utterance, retrieve named entities relevant to its topic and likely continuation.",
+    "descriptions_path": null
+  },
+  "experiments": [
+    {
+      "name": "DELAY_FULL",
+      "mode": "stream",
+      "copy_threshold": 0.9,
+      "delay": {
+        "enabled": true,
+        "hold_tokens": 3,
+        "stable_updates": 2,
+        "acoustic_guard": true,
+        "acoustic_guard_tokens": 1,
+        "protect_open_prefix": true
+      },
+      "semantic": {
+        "enabled": false,
+        "min_committed_words": 4,
+        "decay_every_words": 4,
+        "keep_ratio": 0.5,
+        "min_k": 100,
+        "refresh_every_words": 2,
+        "query_window_words": 64,
+        "selection_mode": "top_k",
+        "score_threshold": 0.6,
+        "min_keep": 0,
+        "max_k": null
+      }
+    },
+    {
+      "name": "DELAY_SEMANTIC",
+      "mode": "stream",
+      "copy_threshold": 0.9,
+      "delay": {
+        "enabled": true,
+        "hold_tokens": 3,
+        "stable_updates": 2,
+        "acoustic_guard": true,
+        "acoustic_guard_tokens": 1,
+        "protect_open_prefix": true
+      },
+      "semantic": {
+        "enabled": true,
+        "min_committed_words": 4,
+        "decay_every_words": 4,
+        "keep_ratio": 0.5,
+        "min_k": 100,
+        "refresh_every_words": 2,
+        "query_window_words": 64,
+        "selection_mode": "top_k",
+        "score_threshold": 0.6,
+        "min_keep": 0,
+        "max_k": null
+      }
+    }
+  ]
+}

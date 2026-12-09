@@ -1,0 +1,1 @@
+Không kèm binary wheel. Tạo wheelhouse mới bằng `tools/prepare_wheels.py` trên đúng phiên Kaggle online, rồi upload làm Dataset để cài offline. Giữ torch/torchaudio/CUDA của Kaggle. Wheelhouse v2 không đủ dependency Qwen; installer kiểm tra requirements fingerprint và từ chối dùng nhầm.

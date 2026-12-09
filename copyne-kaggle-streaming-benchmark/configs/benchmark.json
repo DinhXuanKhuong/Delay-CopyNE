@@ -1,0 +1,11 @@
+{
+  "split": "test_addne",
+  "chunk_ms": [200, 300, 500, 1000],
+  "beam_size": 10,
+  "copy_threshold": 0.9,
+  "max_samples": null,
+  "gpu_ids": "auto",
+  "max_workers": 4,
+  "compute_commit_lag": true,
+  "save_decision_trace": false
+}
