@@ -1,0 +1,25 @@
+{
+  "split": "test_addne",
+  "max_samples": null,
+  "chunk_ms": [200, 300, 500, 1000],
+  "include_offline": true,
+  "include_immediate": false,
+  "include_delay": true,
+  "beam_size": 10,
+  "copy_threshold": 0.9,
+  "delay": {
+    "hold_tokens": 3,
+    "stable_updates": 2,
+    "acoustic_guard": true,
+    "acoustic_guard_tokens": 1,
+    "protect_open_prefix": true,
+    "open_prefix_max_prefix": 3
+  },
+  "delay_profiles": null,
+  "experiments": null,
+  "baseline": null,
+  "gpu_ids": "auto",
+  "max_workers": 4,
+  "compute_commit_lag": true,
+  "save_decision_trace": false
+}

@@ -1,0 +1,46 @@
+{
+  "split": "test_addne",
+  "max_samples": null,
+  "chunk_ms": [300, 500, 1000],
+  "include_offline": true,
+  "include_immediate": true,
+  "include_delay": true,
+  "beam_size": 10,
+  "copy_threshold": 0.9,
+  "delay": {
+    "hold_tokens": 3,
+    "stable_updates": 2,
+    "acoustic_guard": true,
+    "acoustic_guard_tokens": 1,
+    "protect_open_prefix": true,
+    "open_prefix_max_prefix": 3
+  },
+  "delay_profiles": [
+    {
+      "name": "LIGHT",
+      "hold_tokens": 2,
+      "stable_updates": 2
+    },
+    {
+      "name": "DEFAULT",
+      "hold_tokens": 3,
+      "stable_updates": 2
+    },
+    {
+      "name": "STRICT",
+      "hold_tokens": 4,
+      "stable_updates": 3
+    },
+    {
+      "name": "NO_GUARD",
+      "acoustic_guard": false,
+      "protect_open_prefix": false
+    }
+  ],
+  "experiments": null,
+  "baseline": null,
+  "gpu_ids": "auto",
+  "max_workers": 4,
+  "compute_commit_lag": true,
+  "save_decision_trace": false
+}
